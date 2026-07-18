@@ -1,3 +1,59 @@
+## Downloads
+
+# Windows 
+
+The installer provides:
+
+- Windows installation wizard
+- Start Menu shortcut
+- Desktop shortcut
+- Application uninstaller
+- Administrator permission handling
+
+> XMRigStudio requires administrator privileges on Windows because certain functionality requires elevated system access.
+
+XMRigStudio-1.0.0-Setup.exe
+
+
+The installer provides:
+
+- Windows installation wizard
+- Start Menu shortcut
+- Desktop shortcut
+- Application uninstaller
+- Administrator permission handling
+
+> XMRigStudio requires administrator privileges on Windows because certain functionality requires elevated system access.
+
+---
+
+### macOS
+
+macOS builds are available as a `.app` bundle and `.dmg` installer.
+
+Build locally:
+
+```bash
+python3 build.py
+---
+
+### macOS
+
+macOS builds are available as a `.app` bundle and `.dmg` installer.
+
+Build locally:
+
+```bash
+python3 build.py
+## Windows
+
+Windows installer builds are now available.
+
+The latest Windows installer can be downloaded from the GitHub Actions artifacts or from the Releases section when a version tag is published.
+
+**Windows Installer:**
+#
+
 # XMRigStudio
 
 XMRigStudio is a cross-platform graphical interface for managing and monitoring the XMRig cryptocurrency miner. It is designed to make configuring, starting, stopping, and monitoring XMRig easier without requiring users to edit configuration files or use the command line for everyday tasks.
