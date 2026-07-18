@@ -26,7 +26,9 @@ The installer provides:
 > XMRigStudio requires administrator privileges on Windows because certain functionality requires elevated system access.
 
 ---
+Create a *.dmg installation for osx
 
+python3 create_dmg.py
 ### macOS
 
 macOS builds are available as a `.app` bundle and `.dmg` installer.
