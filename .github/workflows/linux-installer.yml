@@ -1,13 +1,17 @@
 name: Build Linux Installer
 
+
 on:
+
   workflow_dispatch:
 
   push:
     tags:
       - "v*"
 
+
 permissions:
+
   contents: write
 
 
@@ -15,154 +19,86 @@ jobs:
 
   build-linux:
 
-    name: Build XMRigStudio Linux Packages
+    name: Build XMRigStudio Linux Package
 
     runs-on: ubuntu-latest
 
 
     steps:
 
-      # -------------------------------
-      # Checkout repository
-      # -------------------------------
 
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    - name: Checkout repository
 
-
-      # -------------------------------
-      # Setup Python
-      # -------------------------------
-
-      - name: Setup Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-
-      # -------------------------------
-      # Install dependencies
-      # -------------------------------
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pyinstaller
-
-
-      # -------------------------------
-      # Build application
-      # -------------------------------
-
-      - name: Build XMRigStudio
-        run: |
-          python build.py
-
-
-      # -------------------------------
-      # Create Linux AppDir
-      # -------------------------------
-
-      - name: Create AppImage structure
-        run: |
-
-          mkdir -p AppDir/usr/bin
-          mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
-
-          cp -r dist/XMRigStudio/* AppDir/usr/bin/
-
-          cp linux/logo.png \
-          AppDir/usr/share/icons/hicolor/256x256/apps/XMRigStudio.png
+      uses: actions/checkout@v4
 
 
 
-      # -------------------------------
-      # Create desktop launcher
-      # -------------------------------
+    - name: Setup Python
 
-      - name: Create desktop entry
-        run: |
+      uses: actions/setup-python@v5
 
-          mkdir -p AppDir/usr/share/applications
+      with:
 
-          cp linux/XMRigStudio.desktop \
-          AppDir/usr/share/applications/
+        python-version: "3.12"
 
 
 
-      # -------------------------------
-      # Download AppImage tools
-      # -------------------------------
+    - name: Install dependencies
 
-      - name: Download AppImageTool
-        run: |
+      run: |
 
-          wget -q \
-          https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage \
-          -O appimagetool
+        python -m pip install --upgrade pip
 
-          chmod +x appimagetool
+        pip install -r requirements.txt
+
+        pip install pyinstaller
 
 
 
-      # -------------------------------
-      # Build AppImage
-      # -------------------------------
+    - name: Build application
 
-      - name: Create AppImage
-        run: |
+      run: |
 
-          ./appimagetool \
-          AppDir \
-          XMRigStudio-x86_64.AppImage
+        python build.py
 
 
 
-      # -------------------------------
-      # Create tar.gz fallback
-      # -------------------------------
+    - name: Install AppImage tools
 
-      - name: Create tar archive
-        run: |
+      run: |
 
-          tar -czvf \
-          XMRigStudio-linux-x86_64.tar.gz \
-          dist/XMRigStudio
+        sudo apt update
+
+        sudo apt install -y fuse3
 
 
 
-      # -------------------------------
-      # Upload artifacts
-      # -------------------------------
+    - name: Create Linux package folder
 
-      - name: Upload Linux packages
-        uses: actions/upload-artifact@v4
+      run: |
 
-        with:
+        mkdir -p AppDir/usr/bin
 
-          name: XMRigStudio-Linux
-
-          path: |
-
-            XMRigStudio-x86_64.AppImage
-            XMRigStudio-linux-x86_64.tar.gz
+        cp -r dist/XMRigStudio/* AppDir/usr/bin/
 
 
 
-      # -------------------------------
-      # Add to GitHub Release
-      # -------------------------------
+    - name: Create tar package
 
-      - name: Publish Linux Release
+      run: |
 
-        if: startsWith(github.ref, 'refs/tags/')
+        tar -czvf XMRigStudio-linux.tar.gz AppDir
 
-        uses: softprops/action-gh-release@v2
 
-        with:
 
-          files: |
+    - name: Upload Linux artifact
 
-            XMRigStudio-x86_64.AppImage
-            XMRigStudio-linux-x86_64.tar.gz
+      uses: actions/upload-artifact@v4
+
+      with:
+
+        name: XMRigStudio-Linux
+
+        path: |
+
+          XMRigStudio-linux.tar.gz

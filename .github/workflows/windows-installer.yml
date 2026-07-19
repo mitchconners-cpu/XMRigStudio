@@ -4,49 +4,31 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 jobs:
   build-windows:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
 
-      - name: Install dependencies
-        shell: powershell
-        run: |
-          python -m pip install --upgrade pip
-          if (Test-Path requirements.txt) {
-            pip install -r requirements.txt
-          }
-          pip install pyinstaller
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install pyinstaller
 
-      - name: Build XMRigStudio executable
-        shell: powershell
-        run: |
-          pyinstaller --onefile --windowed --name XMRigStudio main.py
+    - name: Build EXE
+      run: |
+        pyinstaller --onefile --windowed main.py
 
-      - name: Install Inno Setup
-        shell: powershell
-        run: |
-          choco install innosetup -y
-
-      - name: Build Windows Installer
-        shell: powershell
-        run: |
-          iscc installer.iss
-
-      - name: Upload Installer Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: XMRigStudio-Windows-Installer
-          path: |
-            Output/*.exe
-            dist/*.exe
+    - name: Upload Windows build
+      uses: actions/upload-artifact@v4
+      with:
+        name: XMRigStudio-Windows
+        path: dist/

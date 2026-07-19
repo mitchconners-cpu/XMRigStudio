@@ -1,0 +1,12 @@
+build/
+dist/
+*.log
+__pycache__/
+*.pyc
+*.app
+*.pkg
+*.dmg
+*.exe
+*.zip
+releases/
+installer/pkgroot/
